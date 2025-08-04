@@ -2,6 +2,8 @@
 {
     private static void Main(string[] args)
     {
+        #region q3
+
         //. Given a Queue, implement a function to reverse the elements of a queue using a stack.
         Queue<int> queue = new Queue<int>();
         //Stack<int> stack = new Stack<int>();
@@ -40,5 +42,7 @@
         {
             Console.WriteLine(item);
         }
+        #endregion
+
     }
 }
