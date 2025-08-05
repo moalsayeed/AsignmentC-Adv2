@@ -5,14 +5,34 @@
         #region q1
         //. Given an array  consists of  numbers with size N and number of queries,
         //in each query you will be given an integer X, and you should print how many numbers in array that is greater than  X.
-        int N = 5;
-        int[] arr = { 1, 3, 5, 7, 9 };
-        int[] queries = { 4, 8, 1 };
-        List<int> results = CountGreaterThanX(arr, queries);
-        foreach (var count in results)
-        {
-            Console.WriteLine(count);
-        }
+        //int N = 5;
+        //int[] arr = { 1, 3, 5, 7, 9 };
+        //int[] queries = { 4, 8, 1 };
+        //List<int> results = CountGreaterThanX(arr, queries);
+        //foreach (var count in results)
+        //{
+        //    Console.WriteLine(count);
+        //}
+
+
+
+        #endregion
+
+        #region q2
+        //2. Given a number N and an array of N numbers. Determine if it's palindrome or not.
+
+        //int[] arr = { 1, 2, 3, 2, 1 };
+        //bool isPalindrome = IsPalindrome(arr);
+        //if (isPalindrome)
+        //{
+        //    Console.WriteLine("The array is a palindrome.");
+        //}
+        //else
+        //{
+        //    Console.WriteLine("The array is not a palindrome.");
+        //}
+
+
 
 
 
@@ -124,6 +144,39 @@
 
 
         #endregion
+
+        #region q9
+
+        //9. Given two arrays, find their intersection. Each element in the result should appear as many times as it shows in both arrays.
+
+        //    int[] arr1 = { 1, 2, 2, 3, 4 };
+        //    int[] arr2 = { 2, 2, 3, 5 };
+
+        //    int[] intersection = FindIntersection(arr1, arr2);
+        //    Console.WriteLine("Intersection of the two arrays:");
+        //    foreach (var item in intersection)
+        //    {
+        //        Console.Write($"{item},");
+        //    }
+
+
+        //    #endregion
+
+        //    Console.ReadLine();
+        //}
+        #endregion
+        #region q10
+        //10. Given a list of numbers, implement a function to check if it has a contiguous sublist that sums to a target value.
+        //List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
+        //int targetSum = 9;
+        //bool hasSublist = HasContiguousSublist(numbers, targetSum);
+        //Console.WriteLine(hasSublist ? "The list has a contiguous sublist with the target sum." : "No contiguous sublist found with the target sum.");
+        #endregion
+
+
+
+        #region
+        #endregion
     }
 
 
@@ -152,4 +205,68 @@
         return results;
     }
 
+    static bool IsPalindrome(int[] arr)
+    {
+        int left = 0;
+        int right = arr.Length - 1;
+        while (left < right)
+        {
+            if (arr[left] != arr[right])
+            {
+                return false; // Not a palindrome
+            }
+            left++;
+            right--;
+        }
+        return true; // Is a palindrome
+    }
+
+    static int[] FindIntersection(int[] arr1, int[] arr2)
+    {
+
+        Dictionary<int, int> countMap = new Dictionary<int, int>();
+
+        foreach (int num in arr1)
+        {
+            if (countMap.ContainsKey(num))
+            {
+                countMap[num]++;
+            }
+            else
+            {
+                countMap[num] = 1;
+            }
+        }
+        List<int> result = new List<int>();
+        foreach (int num in arr2)
+        {
+            if (countMap.ContainsKey(num) && countMap[num] > 0)
+            {
+
+                result.Add(num);
+                countMap[num]--;
+            }
+        }
+        return result.ToArray();
+    }
+
+    static bool HasContiguousSublist(List<int> numbers, int targetSum)
+    {
+        HashSet<int> cumulativeSums = new HashSet<int>();
+        int currentSum = 0;
+
+        cumulativeSums.Add(0);
+        foreach (int number in numbers)
+        {
+            currentSum += number;
+
+            if (cumulativeSums.Contains(currentSum - targetSum))
+            {
+                return true;
+            }
+
+            cumulativeSums.Add(currentSum);
+        }
+        return false;
+    }
 }
